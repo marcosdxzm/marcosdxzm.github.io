@@ -1,0 +1,876 @@
+<!DOCTYPE html>
+<html lang="es">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>SmileCare Clinic</title>
+    <style>
+      :root {
+        --bg: #f4fbff;
+        --panel: #ffffff;
+        --panel-strong: #eaf8ff;
+        --primary: #0ea5b9;
+        --primary-dark: #0c7e94;
+        --accent: #7dd3fc;
+        --success: #2ec27e;
+        --warning: #f59e0b;
+        --text: #16323e;
+        --muted: #62818a;
+        --line: #d9edf3;
+        --shadow: 0 18px 40px rgba(14, 165, 185, 0.12);
+      }
+
+      * {
+        box-sizing: border-box;
+      }
+
+      html, body {
+        margin: 0;
+        font-family: "Segoe UI", Tahoma, Geneva, Verdana, sans-serif;
+        background: linear-gradient(135deg, #f6fdff 0%, #edf8ff 40%, #f1f9ff 100%);
+        color: var(--text);
+      }
+
+      body {
+        min-height: 100vh;
+      }
+
+      .container {
+        max-width: 1280px;
+        margin: 0 auto;
+        padding: 32px 20px 40px;
+      }
+
+      .topbar {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        padding: 18px 24px;
+        background: rgba(255,255,255,0.78);
+        backdrop-filter: blur(10px);
+        border: 1px solid rgba(14, 165, 185, 0.12);
+        border-radius: 20px;
+        box-shadow: var(--shadow);
+        margin-bottom: 24px;
+      }
+
+      .brand {
+        display: flex;
+        align-items: center;
+        gap: 12px;
+        font-weight: 800;
+        letter-spacing: 0.04em;
+      }
+
+      .brand-mark {
+        width: 42px;
+        height: 42px;
+        border-radius: 50%;
+        background: linear-gradient(135deg, var(--primary), #7dd3fc);
+        display: grid;
+        place-items: center;
+        color: white;
+        font-size: 1.2rem;
+      }
+
+      .nav-tag {
+        background: linear-gradient(135deg, rgba(14,165,185,.12), rgba(125,211,252,.16));
+        color: var(--primary-dark);
+        border: 1px solid rgba(14,165,185,.18);
+        border-radius: 999px;
+        padding: 10px 16px;
+        font-weight: 600;
+      }
+
+      .hero {
+        display: grid;
+        grid-template-columns: 1.2fr 0.8fr;
+        gap: 24px;
+        align-items: stretch;
+        margin-bottom: 26px;
+      }
+
+      .hero-card {
+        background: linear-gradient(135deg, #ffffff 0%, #eaf9ff 100%);
+        border: 1px solid rgba(14,165,185,.15);
+        border-radius: 28px;
+        box-shadow: var(--shadow);
+        padding: 30px;
+      }
+
+      .hero-card h1 {
+        margin: 0 0 18px;
+        font-size: clamp(2rem, 4vw, 3rem);
+        line-height: 1.05;
+        color: #123a47;
+      }
+
+      .hero-card p {
+        margin: 0 0 26px;
+        color: var(--muted);
+        font-size: 1.05rem;
+        max-width: 620px;
+      }
+
+      .hero-actions {
+        display: flex;
+        gap: 14px;
+        flex-wrap: wrap;
+      }
+
+      .btn {
+        border: none;
+        border-radius: 12px;
+        padding: 12px 18px;
+        font-weight: 700;
+        cursor: pointer;
+        transition: 0.2s ease;
+      }
+
+      .btn-primary {
+        background: linear-gradient(135deg, var(--primary), var(--primary-dark));
+        color: white;
+        box-shadow: 0 12px 25px rgba(14, 165, 185, 0.2);
+      }
+
+      .btn-secondary {
+        background: rgba(125, 211, 252, 0.12);
+        color: var(--primary-dark);
+        border: 1px solid rgba(14,165,185,.18);
+      }
+
+      .btn:hover {
+        transform: translateY(-1px);
+      }
+
+      .stats {
+        display: grid;
+        grid-template-columns: repeat(3, minmax(0,1fr));
+        gap: 14px;
+        margin-top: 24px;
+      }
+
+      .stat-box {
+        background: rgba(255,255,255,0.7);
+        border: 1px solid rgba(14,165,185,.12);
+        border-radius: 18px;
+        padding: 18px 16px;
+      }
+
+      .stat-number {
+        display: block;
+        color: var(--primary-dark);
+        font-size: 1.8rem;
+        font-weight: 800;
+        margin-bottom: 6px;
+      }
+
+      .stat-label {
+        color: var(--muted);
+        font-size: 0.9rem;
+      }
+
+      .mini-card {
+        display: flex;
+        flex-direction: column;
+        justify-content: center;
+        background: linear-gradient(135deg, #0c7e94 0%, #5ac7d7 100%);
+        color: white;
+        border-radius: 28px;
+        box-shadow: var(--shadow);
+        padding: 26px 24px;
+      }
+
+      .mini-card h3 {
+        margin: 0 0 16px;
+        font-size: 1.35rem;
+      }
+
+      .mini-badge {
+        display: inline-flex;
+        width: fit-content;
+        background: rgba(255,255,255,0.12);
+        border: 1px solid rgba(255,255,255,.24);
+        border-radius: 999px;
+        padding: 8px 12px;
+        margin-bottom: 18px;
+        font-weight: 600;
+      }
+
+      .mini-list {
+        display: grid;
+        gap: 10px;
+      }
+
+      .mini-item {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        background: rgba(255,255,255,0.08);
+        border-radius: 12px;
+        padding: 10px 12px;
+      }
+
+      .main-grid {
+        display: grid;
+        grid-template-columns: 430px 1fr;
+        gap: 24px;
+      }
+
+      .panel {
+        background: rgba(255,255,255,0.7);
+        border: 1px solid rgba(14,165,185,.12);
+        border-radius: 28px;
+        box-shadow: var(--shadow);
+        padding: 24px;
+      }
+
+      .panel h2 {
+        margin: 0 0 20px;
+        font-size: 1.48rem;
+      }
+
+      .form-grid {
+        display: grid;
+        gap: 16px;
+      }
+
+      .field {
+        display: grid;
+        gap: 8px;
+      }
+
+      label {
+        font-weight: 700;
+        color: var(--text);
+        font-size: 0.92rem;
+      }
+
+      input, select, textarea {
+        width: 100%;
+        background: #f8fcff;
+        border: 1px solid var(--line);
+        border-radius: 12px;
+        padding: 12px 14px;
+        font: inherit;
+        color: var(--text);
+      }
+
+      textarea {
+        min-height: 90px;
+        resize: vertical;
+      }
+
+      .two-cols {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 14px;
+      }
+
+      .list-card {
+        display: flex;
+        flex-direction: column;
+        gap: 14px;
+      }
+
+      .patient-card {
+        background: linear-gradient(135deg, #ffffff, #f3fbff);
+        border: 1px solid rgba(14,165,185,.12);
+        border-radius: 18px;
+        padding: 18px 16px;
+        cursor: pointer;
+        transition: 0.2s ease;
+      }
+
+      .patient-card:hover {
+        transform: translateY(-2px);
+        box-shadow: 0 16px 24px rgba(14,165,185,.08);
+      }
+
+      .patient-card.active {
+        border-color: rgba(14,165,185,.45);
+        background: linear-gradient(135deg, #ecfdff, #f2fbff);
+        box-shadow: 0 18px 30px rgba(14,165,185,0.1);
+      }
+
+      .patient-top {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        margin-bottom: 10px;
+      }
+
+      .avatar {
+        width: 42px;
+        height: 42px;
+        border-radius: 50%;
+        display: grid;
+        place-items: center;
+        background: linear-gradient(135deg, #daf8ff, #7dd3fc);
+        color: var(--primary-dark);
+        font-weight: 800;
+      }
+
+      .patient-name {
+        font-weight: 800;
+        font-size: 1.1rem;
+      }
+
+      .chip {
+        font-size: 0.74rem;
+        padding: 6px 10px;
+        border-radius: 999px;
+        background: rgba(46, 194, 126, 0.12);
+        color: #137450;
+        font-weight: 700;
+      }
+
+      .meta {
+        display: flex;
+        gap: 8px;
+        flex-wrap: wrap;
+        color: var(--muted);
+        font-size: 0.8rem;
+        margin: 8px 0;
+      }
+
+      .detail-header {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 12px;
+        margin-bottom: 18px;
+      }
+
+      .detail-header h3 {
+        margin: 0;
+        font-size: 1.8rem;
+      }
+
+      .detail-grid {
+        display: grid;
+        gap: 20px;
+      }
+
+      .info-grid {
+        display: grid;
+        grid-template-columns: repeat(3, minmax(0,1fr));
+        gap: 14px;
+      }
+
+      .info-box {
+        background: linear-gradient(135deg, #f7fdff, #edf9ff);
+        border: 1px solid rgba(14,165,185,.12);
+        border-radius: 16px;
+        padding: 16px;
+      }
+
+      .label {
+        display: block;
+        color: var(--muted);
+        font-size: 0.75rem;
+        font-weight: 700;
+        text-transform: uppercase;
+        letter-spacing: 0.08em;
+        margin-bottom: 8px;
+      }
+
+      .value {
+        font-size: 1.05rem;
+        font-weight: 700;
+      }
+
+      .block {
+        background: #fbfeff;
+        border: 1px solid rgba(14,165,185,.12);
+        border-radius: 18px;
+        padding: 18px;
+      }
+
+      .block h4 {
+        margin: 0 0 12px;
+        font-size: 1.1rem;
+      }
+
+      .symptoms {
+        color: var(--text);
+        line-height: 1.65;
+      }
+
+      .tasks {
+        display: grid;
+        gap: 12px;
+      }
+
+      .task-item {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 12px;
+        background: rgba(125, 211, 252, 0.07);
+        border-radius: 12px;
+        padding: 12px 14px;
+        border: 1px solid rgba(14,165,185,.1);
+      }
+
+      .task-item label {
+        display: flex;
+        align-items: center;
+        gap: 10px;
+        font-weight: 600;
+      }
+
+      .task-item input[type="checkbox"] {
+        width: 18px;
+        height: 18px;
+        accent-color: var(--primary);
+      }
+
+      .empty-state {
+        text-align: center;
+        padding: 32px 18px;
+        color: var(--muted);
+        border: 1px dashed rgba(14,165,185,.25);
+        border-radius: 18px;
+      }
+
+      .toast {
+        position: fixed;
+        right: 20px;
+        bottom: 20px;
+        background: #123a47;
+        color: white;
+        padding: 12px 16px;
+        border-radius: 12px;
+        box-shadow: var(--shadow);
+        opacity: 0;
+        transform: translateY(8px);
+        transition: 0.25s ease;
+        pointer-events: none;
+      }
+
+      .toast.show {
+        opacity: 1;
+        transform: translateY(0);
+      }
+
+      @media (max-width: 980px) {
+        .hero, .main-grid {
+          grid-template-columns: 1fr;
+        }
+      }
+
+      @media (max-width: 640px) {
+        .container {
+          padding-left: 14px;
+          padding-right: 14px;
+        }
+
+        .topbar {
+          padding: 14px 16px;
+        }
+
+        .hero-card,
+        .panel,
+        .mini-card {
+          padding: 18px;
+        }
+
+        .two-cols,
+        .info-grid,
+        .stats {
+          grid-template-columns: 1fr;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <div class="container">
+      <header class="topbar">
+        <div class="brand">
+          <div class="brand-mark">S</div>
+          <span>SmileCare</span>
+        </div>
+        <div class="nav-tag">Clínica Dental</div>
+      </header>
+
+      <section class="hero">
+        <div class="hero-card">
+          <h1>Control inteligente para cada paciente</h1>
+          <p>
+            Registra fichas clínicas, revisa síntomas, organiza tareas pendientes,
+            programa próximas citas y envía recordatorios automáticos sin perder tiempo.
+          </p>
+
+          <div class="hero-actions">
+            <button class="btn btn-primary" type="button" id="scrollToForm">Crear ficha</button>
+            <button class="btn btn-secondary" type="button" id="scrollToPatients">Ver pacientes</button>
+          </div>
+
+          <div class="stats">
+            <div class="stat-box">
+              <span class="stat-number" id="totalPatients">0</span>
+              <span class="stat-label">pacientes</span>
+            </div>
+            <div class="stat-box">
+              <span class="stat-number" id="pendingTasks">0</span>
+              <span class="stat-label">pendientes</span>
+            </div>
+            <div class="stat-box">
+              <span class="stat-number" id="nextCitas">0</span>
+              <span class="stat-label">citas próximas</span>
+            </div>
+          </div>
+        </div>
+
+        <aside class="mini-card">
+          <div class="mini-badge">Hoy</div>
+          <h3>Agenda de atención</h3>
+          <div class="mini-list">
+            <div class="mini-item">
+              <span>Control general</span>
+              <strong>08:30</strong>
+            </div>
+            <div class="mini-item">
+              <span>Blanqueamiento</span>
+              <strong>11:15</strong>
+            </div>
+            <div class="mini-item">
+              <span>Revisión post-op</span>
+              <strong>15:00</strong>
+            </div>
+          </div>
+        </aside>
+      </section>
+
+      <main class="main-grid">
+        <section class="panel" id="formSection">
+          <h2>Nueva ficha del paciente</h2>
+          <form id="patientForm" class="form-grid">
+            <div class="two-cols">
+              <div class="field">
+                <label for="name">Nombre completo</label>
+                <input id="name" name="name" type="text" placeholder="Ej. Ana López" required />
+              </div>
+              <div class="field">
+                <label for="age">Edad</label>
+                <input id="age" name="age" type="number" min="1" max="100" placeholder="28" required />
+              </div>
+            </div>
+
+            <div class="two-cols">
+              <div class="field">
+                <label for="phone">Teléfono</label>
+                <input id="phone" name="phone" type="tel" placeholder="+34 600 123 456" required />
+              </div>
+              <div class="field">
+                <label for="email">Correo para recordatorio</label>
+                <input id="email" name="email" type="email" placeholder="paciente@email.com" required />
+              </div>
+            </div>
+
+            <div class="two-cols">
+              <div class="field">
+                <label for="treatment">Tratamiento</label>
+                <select id="treatment" name="treatment">
+                  <option value="Limpieza y profilaxis">Limpieza y profilaxis</option>
+                  <option value="Ortodoncia">Ortodoncia</option>
+                  <option value="Blanqueamiento dental">Blanqueamiento dental</option>
+                  <option value="Implante dental">Implante dental</option>
+                  <option value="Endodoncia">Endodoncia</option>
+                  <option value="Revisión general">Revisión general</option>
+                </select>
+              </div>
+              <div class="field">
+                <label for="dentist">Dentista responsable</label>
+                <input id="dentist" name="dentist" type="text" placeholder="Dr. García" required />
+              </div>
+            </div>
+
+            <div class="field">
+              <label for="symptoms">Síntomas / motivo de consulta</label>
+              <textarea id="symptoms" name="symptoms" placeholder="Dolor al masticar, sensibilidad al frío, encía inflamada..." required></textarea>
+            </div>
+
+            <div class="field">
+              <label for="tasks">Qué le toca por hacer</label>
+              <textarea id="tasks" name="tasks" placeholder="1. Realizar radiografía panorámica&#10;2. Colocar sellante en premolares&#10;3. Revisión en 2 semanas" required></textarea>
+            </div>
+
+            <div class="two-cols">
+              <div class="field">
+                <label for="lastVisit">Última visita</label>
+                <input id="lastVisit" name="lastVisit" type="date" required />
+              </div>
+              <div class="field">
+                <label for="nextAppointment">Siguiente cita</label>
+                <input id="nextAppointment" name="nextAppointment" type="date" required />
+              </div>
+            </div>
+
+            <button class="btn btn-primary" type="submit">Guardar ficha del paciente</button>
+          </form>
+        </section>
+
+        <section class="panel" id="patientsSection">
+          <h2>Pacientes</h2>
+          <div id="patientList" class="list-card"></div>
+        </section>
+      </main>
+
+      <section class="panel" style="margin-top: 24px;">
+        <div class="detail-header">
+          <h3>Ficha del paciente</h3>
+          <button class="btn btn-secondary" type="button" id="sendReminderBtn" disabled>Enviar recordatorio</button>
+        </div>
+
+        <div id="patientDetail" class="detail-grid">
+          <div class="empty-state">Selecciona un paciente para ver su historial clínico y agenda.</div>
+        </div>
+      </section>
+    </div>
+
+    <div id="toast" class="toast"></div>
+
+    <script>
+      const STORAGE_KEY = 'smilecare-patients';
+      const form = document.getElementById('patientForm');
+      const patientList = document.getElementById('patientList');
+      const patientDetail = document.getElementById('patientDetail');
+      const totalPatientsEl = document.getElementById('totalPatients');
+      const pendingTasksEl = document.getElementById('pendingTasks');
+      const nextCitasEl = document.getElementById('nextCitas');
+      const toast = document.getElementById('toast');
+      const sendReminderBtn = document.getElementById('sendReminderBtn');
+
+      const defaultPatients = [
+        {
+          id: crypto.randomUUID(),
+          name: 'María Fernanda Ruiz',
+          age: 32,
+          phone: '+34 600 112 233',
+          email: 'maria@example.com',
+          treatment: 'Limpieza y profilaxis',
+          dentist: 'Dr. Gómez',
+          symptoms: 'Sensibilidad al frío en mola superior y presencia de placa en zonas posteriores.',
+          tasks: '1. Realizar limpieza profunda\n2. Evaluar desgaste en premolares\n3. Revisión en 15 días',
+          lastVisit: '2026-10-01',
+          nextAppointment: '2026-10-20',
+          status: 'Siguiente cita programada'
+        },
+        {
+          id: crypto.randomUUID(),
+          name: 'Daniel Torres',
+          age: 27,
+          phone: '+34 611 009 824',
+          email: 'daniel@example.com',
+          treatment: 'Ortodoncia',
+          dentist: 'Dra. Silva',
+          symptoms: 'Ajuste visible en brackets y dolor leve al masticar.',
+          tasks: '1. Cambiar ligaduras\n2. Revisar espacios interdentales\n3. Control mensual',
+          lastVisit: '2026-09-30',
+          nextAppointment: '2026-10-18',
+          status: 'Control ortodóncico'
+        }
+      ];
+
+      let patients = JSON.parse(localStorage.getItem(STORAGE_KEY) || 'null') || defaultPatients;
+      let selectedPatientId = patients[0]?.id || null;
+
+      function savePatients() {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(patients));
+      }
+
+      function showToast(message) {
+        toast.textContent = message;
+        toast.classList.add('show');
+        setTimeout(() => toast.classList.remove('show'), 2200);
+      }
+
+      function formatDate(dateString) {
+        if (!dateString) return 'Sin fecha';
+        const date = new Date(dateString + 'T12:00:00');
+        return new Intl.DateTimeFormat('es-ES', { day: '2-digit', month: '2-digit', year: 'numeric' }).format(date);
+      }
+
+      function parseTasks(text) {
+        return (text || '')
+          .split('\n')
+          .map(item => item.trim())
+          .filter(Boolean)
+          .map(item => item.replace(/^\d+[.)-\s]*/, '').trim())
+          .filter(Boolean);
+      }
+
+      function renderStats() {
+        const total = patients.length;
+        const pending = patients.reduce((acc, patient) => acc + parseTasks(patient.tasks).length, 0);
+        const soon = patients.filter(patient => {
+          if (!patient.nextAppointment) return false;
+          const diff = new Date(patient.nextAppointment + 'T00:00:00') - new Date();
+          return diff >= 0 && diff <= 1000 * 60 * 60 * 24 * 30;
+        }).length;
+
+        totalPatientsEl.textContent = total;
+        pendingTasksEl.textContent = pending;
+        nextCitasEl.textContent = soon;
+      }
+
+      function renderPatientList() {
+        if (!patients.length) {
+          patientList.innerHTML = '<div class="empty-state">Aún no hay pacientes registrados.</div>';
+          return;
+        }
+
+        patientList.innerHTML = patients
+          .map(patient => `
+            <div class="patient-card ${patient.id === selectedPatientId ? 'active' : ''}" data-id="${patient.id}">
+              <div class="patient-top">
+                <div class="avatar">${patient.name.split(' ').map(part => part[0]).slice(0,2).join('').toUpperCase()}</div>
+                <span class="chip">${patient.treatment}</span>
+              </div>
+              <div class="patient-name">${patient.name}</div>
+              <div class="meta">
+                <span>Edad: ${patient.age}</span>
+                <span>•</span>
+                <span>${patient.dentist}</span>
+              </div>
+              <div class="meta">
+                <span>Siguiente cita: ${formatDate(patient.nextAppointment)}</span>
+              </div>
+            </div>
+          `)
+          .join('');
+
+        patientList.querySelectorAll('.patient-card').forEach(card => {
+          card.addEventListener('click', () => {
+            selectedPatientId = card.dataset.id;
+            renderPatientList();
+            renderPatientDetail();
+          });
+        });
+      }
+
+      function renderPatientDetail() {
+        const patient = patients.find(item => item.id === selectedPatientId);
+        if (!patient) {
+          patientDetail.innerHTML = '<div class="empty-state">Selecciona un paciente para ver su historial clínico y agenda.</div>';
+          sendReminderBtn.disabled = true;
+          return;
+        }
+
+        const tasks = parseTasks(patient.tasks);
+        sendReminderBtn.disabled = false;
+
+        patientDetail.innerHTML = `
+          <div class="detail-grid">
+            <div class="detail-header" style="margin-bottom: 0;">
+              <h3>${patient.name}</h3>
+              <span class="chip">${patient.status || 'Paciente activo'}</span>
+            </div>
+
+            <div class="info-grid">
+              <div class="info-box">
+                <span class="label">Tratamiento</span>
+                <div class="value">${patient.treatment}</div>
+              </div>
+              <div class="info-box">
+                <span class="label">Dentista</span>
+                <div class="value">${patient.dentist}</div>
+              </div>
+              <div class="info-box">
+                <span class="label">Siguiente cita</span>
+                <div class="value">${formatDate(patient.nextAppointment)}</div>
+              </div>
+            </div>
+
+            <div class="info-grid">
+              <div class="info-box">
+                <span class="label">Correo</span>
+                <div class="value">${patient.email}</div>
+              </div>
+              <div class="info-box">
+                <span class="label">Teléfono</span>
+                <div class="value">${patient.phone}</div>
+              </div>
+              <div class="info-box">
+                <span class="label">Última visita</span>
+                <div class="value">${formatDate(patient.lastVisit)}</div>
+              </div>
+            </div>
+
+            <div class="block">
+              <h4>Síntomas / motivo de consulta</h4>
+              <div class="symptoms">${patient.symptoms}</div>
+            </div>
+
+            <div class="block">
+              <h4>Qué le toca por hacer</h4>
+              <div class="tasks">
+                ${tasks.map(task => `
+                  <div class="task-item">
+                    <label>
+                      <input type="checkbox" />
+                      <span>${task}</span>
+                    </label>
+                  </div>
+                `).join('')}
+              </div>
+            </div>
+          </div>
+        `;
+      }
+
+      form.addEventListener('submit', (event) => {
+        event.preventDefault();
+
+        const formData = new FormData(form);
+        const patient = {
+          id: crypto.randomUUID(),
+          name: formData.get('name').trim(),
+          age: Number(formData.get('age')),
+          phone: formData.get('phone').trim(),
+          email: formData.get('email').trim(),
+          treatment: formData.get('treatment'),
+          dentist: formData.get('dentist').trim(),
+          symptoms: formData.get('symptoms').trim(),
+          tasks: formData.get('tasks').trim(),
+          lastVisit: formData.get('lastVisit'),
+          nextAppointment: formData.get('nextAppointment'),
+          status: 'Paciente en seguimiento'
+        };
+
+        patients.unshift(patient);
+        selectedPatientId = patient.id;
+        savePatients();
+        renderStats();
+        renderPatientList();
+        renderPatientDetail();
+        form.reset();
+        showToast('Ficha del paciente creada correctamente');
+      });
+
+      sendReminderBtn.addEventListener('click', () => {
+        const patient = patients.find(item => item.id === selectedPatientId);
+        if (!patient) return;
+        showToast(`Recordatorio enviado a ${patient.email}`);
+        patient.status = 'Recordatorio enviado';
+        savePatients();
+        renderPatientList();
+        renderPatientDetail();
+      });
+
+      document.getElementById('scrollToForm').addEventListener('click', () => {
+        document.getElementById('formSection').scrollIntoView({ behavior: 'smooth', block: 'start' });
+      });
+
+      document.getElementById('scrollToPatients').addEventListener('click', () => {
+        document.getElementById('patientsSection').scrollIntoView({ behavior: 'smooth', block: 'start' });
+      });
+
+      renderStats();
+      renderPatientList();
+      renderPatientDetail();
+    </script>
+  </body>
+</html>
